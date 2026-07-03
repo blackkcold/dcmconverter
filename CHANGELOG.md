@@ -13,8 +13,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-<<<<<<< HEAD
-### Docs
+## [v0.6.1] - 2026-07-03
+
+### Fixed
+
+- Repair the release history changelog after the v0.5.5 and v0.6.0 branch merge left conflict markers on `main`.
+- Add Vitest `Worker`, `SharedWorker`, and object URL mocks so worker-dependent tests can run reliably in jsdom.
+
+### Changed
+
+- Remove unused language and export resume i18n keys.
+- Remove unused viewer tool labels and empty worker stub files.
+- Remove unused `comlink` Vite optimization entries while preserving the PWA `injectManifest` configuration.
+
+## [v0.6.0] - 2026-06-24
+
+### Added
+
+- Add privacy-safe PWA app shell support with manual update prompts and offline access to build assets only.
+
+### Fixed
+
+### Changed
 
 ## [v0.5.5] - 2026-06-29
 
@@ -40,15 +60,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update SECURITY_PRIVACY to note permanent pixel-PHI warning in UI.
 - Document new tests in TEST_PLAN.
 
-## [v0.6.0] - 2026-06-24
-
-### Added
-
-- Add privacy-safe PWA app shell support with manual update prompts and offline access to build assets only.
-
-### Fixed
-
-### Changed
 ## [v0.5.1] - 2026-06-24
 
 ### Added
