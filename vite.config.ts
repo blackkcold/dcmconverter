@@ -31,15 +31,10 @@ export default defineConfig({
     }),
   ],
   resolve: {
-    tsconfigPaths: true,
-    dedupe: ['comlink']
+    tsconfigPaths: true
   },
   worker: {
     format: 'es'
-  },
-  optimizeDeps: {
-    include: ['comlink'],
-    exclude: []
   },
   build: {
     target: 'es2022',
