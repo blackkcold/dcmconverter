@@ -1,124 +1,164 @@
+<div align="center">
+
 # Local DICOM JPEG Tool
 
-<a href="https://blackkcold.github.io/dcmconverter/">
-  <img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-1f883d?style=for-the-badge">
-</a>
-<a href="https://github.com/blackkcold/dcmconverter/releases">
-  <img alt="Releases" src="https://img.shields.io/github/v/release/blackkcold/dcmconverter?style=for-the-badge&label=Releases&color=0b7285">
-</a>
-<a href="LICENSE">
-  <img alt="License Valid" src="https://img.shields.io/badge/License-Valid-2ea44f?style=for-the-badge">
-</a>
+**本地优先的 DICOM 查看与 JPEG 导出工具 · Local-first DICOM viewer & JPEG exporter**
 
-> [!TIP]
-> 在线体验 / Live demo: <https://blackkcold.github.io/dcmconverter/>
-> 发布页 / Releases: <https://github.com/blackkcold/dcmconverter/releases>
+所有文件在浏览器本地处理，绝不上传服务器。导出的 JPEG 仅用于非诊断场景。
 
-> [!IMPORTANT]
-> 本项目仅用于非诊断用途，所有文件都在浏览器本地处理，不上传服务器。
-> This project is for non-diagnostic use only, and all files are processed locally in the browser without being uploaded to a server.
+_All files are processed locally in the browser and never leave your device. Exported JPEGs are for non-diagnostic use only._
 
-## 快速导航 / Quick Links
-| 项目 | 链接 |
-| --- | --- |
-| 在线体验 / Live demo | <https://blackkcold.github.io/dcmconverter/> |
-| 发布页 / Releases | <https://github.com/blackkcold/dcmconverter/releases> |
-| 许可 / License | [LICENSE](LICENSE) |
-| 许可说明 / License Guide | [docs/LICENSE_GUIDE.md](docs/LICENSE_GUIDE.md) |
-| 产品说明 / Product doc | [docs/README_PRODUCT.md](docs/README_PRODUCT.md) |
-| 安全与隐私 / Security & Privacy | [docs/SECURITY_PRIVACY.md](docs/SECURITY_PRIVACY.md) |
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-1f883d?style=for-the-badge)](https://blackkcold.github.io/dcmconverter/)
+[![Release](https://img.shields.io/github/v/release/blackkcold/dcmconverter?style=for-the-badge&label=Release&color=0b7285)](https://github.com/blackkcold/dcmconverter/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/blackkcold/dcmconverter/ci.yml?style=for-the-badge&label=CI)](https://github.com/blackkcold/dcmconverter/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
 
-## 简介 / Overview
-本项目是一个本地优先的浏览器端 DICOM 查看与 JPEG 导出工具。所有文件都在浏览器内处理，不上传服务器；导出的 JPEG 仅用于非诊断场景，展示的是当前渲染结果。
+</div>
 
-This project is a local-first browser tool for viewing DICOM files and exporting JPEG images. All files are processed entirely in the browser and are never uploaded to a server; exported JPEGs are for non-diagnostic use and reflect the current rendered view.
+---
 
-## 一眼看懂 / At a Glance
+## ✨ 特性亮点 / Features
+
 | 能力 / Capability | 说明 / Description |
 | --- | --- |
-| 本地导入 / Local import | 支持单个或多个 `.dcm / .dicom / .ima` 文件，也支持目录递归导入。 |
-| 浏览查看 / Viewing | 使用 Cornerstone3D 渲染本地 DICOM 文件，并提供标准化 metadata。 |
-| 批量导出 / Batch export | 可导出当前图像、当前序列或全部导入文件。 |
-| 文件写入 / File output | Chrome / Edge 可直接写入目标文件夹，并支持 manifest 续传。 |
-| 兼容回退 / Fallback | 不支持文件夹写入的浏览器会退回 ZIP 下载。 |
-| 可安装应用壳 / Installable app shell | 支持 PWA 安装与离线打开应用壳；仅缓存构建资源，不缓存用户 DICOM 文件。 |
-| 隐私边界 / Privacy boundary | 默认本地处理，用户必须显式选择文件或目录授权。 |
+| 🗂️ 本地导入 / Local import | 支持单个或多个 `.dcm` / `.dicom` / `.ima` 文件，也支持目录递归导入。 |
+| 🩻 影像查看 / Viewing | 基于 **Cornerstone3D** 渲染本地 DICOM，提供标准化 metadata 展示。 |
+| 🎨 主题切换 / Theme switcher | 内置 **跟随系统 / 浅色 / 深色 / 科幻** 四套主题，默认跟随系统，选择持久化。 |
+| 📤 批量导出 / Batch export | 可导出当前图像、当前序列或全部导入文件。 |
+| 💾 文件写入 / File output | Chrome / Edge 可直接写入目标文件夹，并支持 manifest 断点续传。 |
+| 📦 兼容回退 / Fallback | 不支持文件夹写入的浏览器自动退回 ZIP 下载。 |
+| 📱 可安装 PWA / Installable app | 支持 PWA 安装与离线打开应用壳；仅缓存构建资源，不缓存用户 DICOM。 |
+| 🔒 隐私边界 / Privacy boundary | 默认本地处理，隐私信息默认匿名，绝不静默扫描本地磁盘。 |
 
-## 主要特性 / Features
-### 导入 / Import
-- 选择单个或多个 `.dcm / .dicom / .ima` 文件。
-- 通过目录选择器递归导入本地目录，并保留 `webkitRelativePath`。
+> [!IMPORTANT]
+> 本项目**仅用于非诊断用途**，所有文件都在浏览器本地处理，不上传服务器。
+>
+> **For non-diagnostic use only.** All files are processed locally in the browser and are never uploaded to a server.
 
-### 查看 / View
-- 使用 Cornerstone3D 渲染本地 DICOM 文件。
-- 查看标准化 metadata，避免 UI 暴露原始 DICOM tag key。
+---
 
-### 导出 / Export
-- 串行分批导出当前图像、当前序列或全部导入文件。
-- Chrome/Edge 支持选择目标文件夹逐张写入 JPEG，并用 manifest 断点继续。
-- 不支持文件夹写入的浏览器会退回 ZIP 下载。
-- 导出面板可设置导出包名称和 JPEG 文件名模板，模板只提供主字段组合。
+## 🚀 快速开始 / Quick Start
 
-### 隐私 / Privacy
-- 默认匿名导出：PatientName 显示为 `Anonymous`，PatientID 显示为 `Hidden`；仅在用户显式开启个人信息模式时才会烧录患者信息。
-- 不支持静默扫描本地磁盘路径，必须由用户通过文件/目录选择器授权。
-- 导出报告和断点续传 manifest 不写入原始源目录结构，避免泄露按患者或机构组织的本地路径。
-- PWA 仅预缓存应用壳和构建产物；用户选择的 DICOM 文件、File/blob URL 和导出结果不会写入 Service Worker 缓存。
-- JPEG 底部固定显示 `Non-diagnostic JPEG · Exported from local DICOM tool`。
-
-> [!NOTE]
-> 开源协议为 MIT。你可以自由使用、复制、修改、分发和再许可，但需要保留版权声明与许可文本。
-> The project is MIT licensed. You may use, copy, modify, distribute, and sublicense the software, provided that the copyright notice and license text remain included.
-
-> [!WARNING]
-> V1 只承诺标准 DICOM P10 文件，不承诺支持全部 Transfer Syntax。
-> 文件名模板只暴露主字段白名单，不支持自由文本拼接。
-> V1 only targets standard DICOM P10 files and does not promise support for every Transfer Syntax.
-> Filename templates only expose the main-field whitelist and do not allow free-text composition.
-
-## 本地运行 / Local Development
 ```bash
+# 1. 安装依赖 / Install dependencies
 npm install
+
+# 2. 启动开发服务器 / Start dev server
 npm run dev
 ```
 
-打开 `http://127.0.0.1:5173`。
+打开 <http://127.0.0.1:5173> 即可使用。
 
-Open `http://127.0.0.1:5173`.
+---
 
-## 验证命令 / Verification
-```bash
-npm run typecheck
-npm run lint
-npm run test
-npm run build
-npx playwright --version
-```
-
-如需 E2E：
+## 🛠️ 验证命令 / Verification
 
 ```bash
-npx playwright install chromium
-npm run test:e2e
+npm run typecheck   # TypeScript 类型检查
+npm run lint        # ESLint 检查
+npm run test        # Vitest 单元 / 集成测试
+npm run build       # 生产构建（含 PWA）
 ```
 
-For E2E:
+E2E（首次需安装浏览器）：
 
 ```bash
 npx playwright install chromium
 npm run test:e2e
 ```
 
-## 开源规则 / Open Source Notes
-- 保留 `LICENSE` 文件中的版权和许可声明。
-- 若基于本项目进行二次分发，建议保留项目名和来源链接。
-- 本项目仅面向非诊断用途，不应替代专业医疗判断。
+---
 
-- Keep the copyright and license notice from the `LICENSE` file.
-- If you redistribute a derived work, keep the project name and source links when practical.
-- This project is for non-diagnostic use only and must not replace professional medical judgment.
+## 🏗️ 技术栈 / Tech Stack
 
-## 回滚 / Rollback
-当前版本已同步到仓库。若需要回到旧版，可直接使用 git 回退到之前的提交；若只是局部调整，可只修改 `README.md` 而不影响其他文件。
+| 领域 / Area | 技术 / Technology |
+| --- | --- |
+| 框架 / Framework | React 19 + TypeScript (strict) |
+| 构建 / Build | Vite 8 |
+| 状态管理 / State | Zustand |
+| DICOM 渲染 / Rendering | Cornerstone3D (core / tools / dicom-image-loader) |
+| DICOM 解析 / Parsing | dicom-parser |
+| 动效 / Motion | Motion (React) |
+| 图标 / Icons | lucide-react |
+| 压缩 / Compression | fflate (ZIP) |
+| 测试 / Testing | Vitest + Playwright |
+| PWA | vite-plugin-pwa (injectManifest) |
 
-This version has been synchronized to the repository. To return to an older version, use git to roll back to a previous commit; for small tweaks, you can update only `README.md` without touching other files.
+---
+
+## 📁 项目结构 / Project Structure
+
+```text
+src/
+├── app/            # App 入口、Shell 布局、Provider（主题 / 语言）
+├── components/     # UI 组件（导入 / 树 / viewer / 导出 / 语言 / 主题）
+├── dicom/          # 文件导入、metadata 解析、Transfer Syntax、Study 分组、Cornerstone 注册
+├── export/         # Canvas 克隆、overlay 烧录、JPEG 编码、ZIP 打包、命名规则
+├── i18n/           # 中英文案与国际化
+├── pwa/            # Service Worker 与生产 PWA 注册
+├── store/          # DICOM / viewer / export / theme 状态
+├── utils/          # 错误、日志、Result 等工具
+├── viewer/         # Cornerstone 初始化、viewport 生命周期、窗宽窗位、stack 导航
+└── styles.css      # 主题 token（light / dark / sci-fi + system）与全部样式
+```
+
+---
+
+## 📚 文档 / Documentation
+
+| 文档 / Doc | 说明 / Description |
+| --- | --- |
+| [产品说明](docs/README_PRODUCT.md) | 目标 / 非目标 / 用户流程 / 导出命名 |
+| [架构](docs/ARCHITECTURE.md) | 模块边界 / 数据流 / 约束 |
+| [安全与隐私](docs/SECURITY_PRIVACY.md) | 隐私边界与安全模型 |
+| [功能规范](docs/specs/) | F1–F5：导入 / 目录 / viewer / 导出 / overlay |
+| [架构决策 (ADR)](docs/adr/) | 关键架构决策记录 |
+| [测试计划](docs/TEST_PLAN.md) | 单元 / 集成 / E2E 覆盖 |
+| [错误处理](docs/ERROR_HANDLING.md) | 错误码与原则 |
+| [DICOM 范围](docs/DICOM_SCOPE.md) | 支持的 DICOM / Transfer Syntax 范围 |
+| [导出规范](docs/EXPORT_SPEC.md) | JPEG 导出与 metadata 规范 |
+| [代码风格](docs/CODE_STYLE.md) | 编码规范 |
+| [发布清单](docs/RELEASE_CHECKLIST.md) | 发版检查项 |
+| [许可说明](docs/LICENSE_GUIDE.md) | MIT 许可指引 |
+
+---
+
+## 🔐 隐私与安全 / Privacy & Security
+
+- **默认匿名**：PatientName 显示为 `Anonymous`，PatientID 显示为 `Hidden`；仅在显式开启个人信息模式时才会烧录患者信息。
+- **不静默扫描**：必须由用户通过文件 / 目录选择器授权，浏览器无法读取未授权的本地路径。
+- **不泄露路径结构**：导出报告和断点续传 manifest 只记录导出相对路径，不写入原始源目录结构。
+- **PWA 边界**：仅预缓存应用壳和构建产物；用户选择的 DICOM 文件、File/blob URL 和导出结果不会写入 Service Worker 缓存。
+- **永久水印**：JPEG 底部固定显示 `Non-diagnostic JPEG · Exported from local DICOM tool`。
+
+> [!WARNING]
+> 图像像素中可能已包含患者信息，V1 **不会**自动检测或清除。导出前请确认图像内容。
+
+---
+
+## 🖥️ 支持范围 / Scope
+
+- **DICOM 格式**：V1 只承诺标准 DICOM P10 文件，不承诺支持全部 Transfer Syntax（支持未压缩、JPEG Baseline、JPEG-LS、JPEG 2000、RLE）。
+- **文件名模板**：只暴露主字段白名单，不支持自由文本拼接。
+- **诊断边界**：导出的 JPEG 反映当前窗宽窗位渲染，不等价于原始 DICOM，不可用于诊断。
+
+---
+
+## 🤝 参与贡献 / Contributing
+
+欢迎提交 issue 与 PR。请遵循：
+
+1. 保持 TypeScript **strict**，禁止 `any`。
+2. 业务逻辑放入 `dicom/`、`viewer/`、`export/`，UI 组件只负责交互与展示。
+3. 核心模块优先补充单元测试；改动需通过 `typecheck` / `lint` / `test` / `build`。
+4. 涉及隐私边界或导出行为时，同步更新对应文档（`docs/`）。
+
+开发规范详见 [docs/CODE_STYLE.md](docs/CODE_STYLE.md) 与 [docs/TEST_PLAN.md](docs/TEST_PLAN.md)。
+
+---
+
+## 📄 许可 / License
+
+本项目基于 **MIT** 许可开源。你可以自由使用、复制、修改、分发和再许可，但需保留版权声明与许可文本。详细指引见 [docs/LICENSE_GUIDE.md](docs/LICENSE_GUIDE.md)。
+
+> 本项目仅面向非诊断用途，不应替代专业医疗判断。

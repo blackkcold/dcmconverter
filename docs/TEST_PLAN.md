@@ -30,4 +30,5 @@
 - 未导入时 viewer 显示空状态。<br>The viewer shows an empty state when nothing is imported.
 - 导入控件可见。<br>The import controls are visible.
 - 批量导出控件可见。<br>The batch export controls are visible.
+- 主题切换：选择 浅色 / 深色 / 科幻 后 `<html>` 的 `data-theme` 分别更新为 `light` / `dark` / `sci-fi`；选择「跟随系统」时 `data-theme` 为 `light` 或 `dark` 之一。<br>Theme switching: selecting Light / Dark / Sci-Fi updates `<html data-theme>` to `light` / `dark` / `sci-fi` respectively; selecting System yields `light` or `dark`.
 - 在导出面板里修改包名和模板后，导出结果按新命名落盘。<br>After changing the package name and template in the export panel, exported results land with the new naming.

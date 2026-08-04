@@ -5,6 +5,13 @@ Local DICOM JPEG Tool 提供一个本地浏览器工具，让用户主动选择 
 
 Local DICOM JPEG Tool provides a browser-based local tool that lets users explicitly select DICOM files or folders, review basic images and metadata, and export non-diagnostic JPEGs with anonymized key information.
 
+## 特性 / Features
+- 本地导入：单个 / 多个文件或目录递归导入。<br>Local import: single / multiple files or recursive folder import.
+- 影像查看：基于 Cornerstone3D 渲染并提供标准化 metadata。<br>Viewing: Cornerstone3D rendering with normalized metadata.
+- 主题切换：跟随系统 / 浅色 / 深色 / 科幻四套主题，默认跟随系统，选择持久化。<br>Theme switcher: System / Light / Dark / Sci-Fi, defaulting to System with the choice persisted.
+- 批量导出：当前图像 / 当前序列 / 全部，支持文件夹写入与 ZIP 回退。<br>Batch export: current image / current series / all, with folder writing and ZIP fallback.
+- 可安装 PWA 应用壳。<br>Installable PWA app shell.
+
 ## 非目标 / Non-goals
 - 不做诊断级医学 Viewer。
 - 不写回或修改原始 DICOM。
