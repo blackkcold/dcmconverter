@@ -1,4 +1,5 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 
 import {
   type ActiveViewportController,
@@ -151,18 +152,20 @@ export function DicomViewport() {
 
     if (!activeFile) {
       controllerRef.current = undefined;
-      queueMicrotask(() =>
-        setStatus(createLocalizedText('viewer.waitingImport'))
-      );
+      queueMicrotask(() => {
+        setCurrentStep('viewer.waitingImport');
+        setStatus(createLocalizedText('viewer.waitingImport'));
+      });
       return;
     }
 
     let disposed = false;
     let cleanup: (() => void) | undefined;
     controllerRef.current = undefined;
-    queueMicrotask(() =>
-      setStatus(createLocalizedText('viewer.initializing'))
-    );
+    queueMicrotask(() => {
+      setCurrentStep('viewer.initializing');
+      setStatus(createLocalizedText('viewer.initializing'));
+    });
 
     renderDicomFileToElement(activeFile.file, host, locale, (step) => {
       queueMicrotask(() => {
@@ -180,6 +183,7 @@ export function DicomViewport() {
       if (result.ok) {
         controllerRef.current = result.value;
         cleanup = result.value.dispose;
+        setCurrentStep('viewer.loadedFile');
         setStatus(createLocalizedText('viewer.loadedFile', { name: activeFile.name }));
         const currentWindowLevel = normalizedRef.current;
         result.value.setWindowLevel(
@@ -193,6 +197,7 @@ export function DicomViewport() {
       const errorMessage = result.error.message;
       const isNetworkError = /network|offline|fetch|load.*engine|cornerstone.*init/i.test(errorMessage);
       const isTimeout = /timed out/i.test(errorMessage);
+      setCurrentStep('viewer.waitingImport');
       setStatus(
         isNetworkError
           ? createLocalizedText('error.offlineEngineRequired')
@@ -221,7 +226,19 @@ export function DicomViewport() {
           {!activeFile ? <p className="viewport-placeholder">{t('viewer.noSelection')}</p> : null}
         </div>
         <div className="viewport-overlay" aria-live="polite">
-          <span>{formatLocalizedText(locale, status)}</span>
+          <span>
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={String(status)}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: [0.32, 0.72, 0, 1] }}
+              >
+                {formatLocalizedText(locale, status)}
+              </motion.span>
+            </AnimatePresence>
+          </span>
           <div className="viewport-progress-track">
             <div
               className="viewport-progress-fill"

@@ -30,3 +30,23 @@ test('keeps the active mobile panel after a shell rerender', async ({ page }) =>
   await expect(rightPanel).toBeVisible();
   await expect(exportTab).toHaveClass(/bottom-tab-btn--active/);
 });
+
+test('switches theme and updates the data-theme attribute', async ({ page }) => {
+  await page.goto('/');
+
+  const themeSelect = page.getByLabel('主题');
+  await expect(themeSelect).toBeVisible();
+
+  await themeSelect.selectOption('light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+  await themeSelect.selectOption('dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+  await themeSelect.selectOption('sci-fi');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'sci-fi');
+
+  await themeSelect.selectOption('system');
+  const dataTheme = await page.locator('html').getAttribute('data-theme');
+  expect(dataTheme === 'light' || dataTheme === 'dark').toBe(true);
+});

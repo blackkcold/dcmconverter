@@ -1,6 +1,6 @@
 {
   "name": "local-dicom-jpeg-tool",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": true,
   "license": "MIT",
   "description": "Local-first browser tool for viewing DICOM files and exporting non-diagnostic JPEG images with burned-in key metadata.",
@@ -25,6 +25,8 @@
     "@cornerstonejs/tools": "^5.0.8",
     "dicom-parser": "^1.8.21",
     "fflate": "^0.8.3",
+    "lucide-react": "^1.28.0",
+    "motion": "^12.43.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "zustand": "^5.0.0"

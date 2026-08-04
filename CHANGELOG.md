@@ -13,6 +13,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+## [v0.7.0] - 2026-08-04
+
+### Added
+
+- Add a 4-theme switcher: System / Light / Dark / Sci-Fi, persisted to localStorage (`dcmconverter.theme`, defaults to System).
+- Add `ThemeEffects` in `AppProviders` that writes `data-theme` on `<html>`, listens to `prefers-color-scheme` when in System mode, and updates `<meta name="theme-color">`.
+- Add `ThemeSwitcher` component in the header with bilingual labels and e2e coverage.
+
+### Fixed
+
+- Fix DICOM viewport progress bar being stuck at 90% after a file loads: the success branch now advances the progress step to `loadedFile` (100%), resets the step when switching files, and resets it on error branches.
+
+### Changed
+
+- Refactor `styles.css` from a single hardcoded Sci-Fi theme into per-theme CSS variables (Light / Dark / Sci-Fi + System resolution), extracting all inline colors into tokens so every theme renders correctly.
+
 ## [v0.6.1] - 2026-07-03
 
 ### Fixed

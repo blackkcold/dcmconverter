@@ -57,7 +57,9 @@ export function JobProgressPanel() {
                     {group.jobs.map((job) => (
                       <li key={job.id}>
                         <span>{job.outputRelativePath}</span>
-                        <strong>{formatJobStatus(job.status, t)}</strong>
+                        <strong className={`job-status job-status--${job.status}`}>
+                          {formatJobStatus(job.status, t)}
+                        </strong>
                         {job.errorMessage ? (
                           <small>{job.errorMessage}</small>
                         ) : null}

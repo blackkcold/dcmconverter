@@ -240,6 +240,12 @@ const zh = {
   'locale.chinese': '中文',
   'locale.english': 'English',
 
+  'theme.switcherLabel': '主题',
+  'theme.system': '跟随系统',
+  'theme.light': '浅色',
+  'theme.dark': '深色',
+  'theme.sci-fi': '科幻',
+
   'tabs.tree': '文件',
   'tabs.viewer': '影像',
   'tabs.export': '导出',
@@ -491,6 +497,12 @@ const en = {
   'locale.switcherLabel': 'Language',
   'locale.chinese': 'Chinese',
   'locale.english': 'English',
+
+  'theme.switcherLabel': 'Theme',
+  'theme.system': 'System',
+  'theme.light': 'Light',
+  'theme.dark': 'Dark',
+  'theme.sci-fi': 'Sci-Fi',
 
   'tabs.tree': 'Files',
   'tabs.viewer': 'Viewer',

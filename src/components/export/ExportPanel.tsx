@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { FolderOpen, Play, RotateCcw, Pause, PlayCircle, Square } from 'lucide-react';
 
 import { SerialBatchExportRunner } from '@/export/batchExportRunner';
 import {
@@ -248,9 +249,11 @@ export function ExportPanel() {
         <div className="button-row">
           <button
             type="button"
+            className="tool-btn"
             disabled={!directorySupported}
             onClick={handleChooseDirectory}
           >
+            <FolderOpen size={16} />
             {t('export.chooseDirectory')}
           </button>
           <span className="muted">
@@ -522,28 +525,35 @@ export function ExportPanel() {
       <div className="button-row">
         <button
           type="button"
+          className="tool-btn tool-btn--primary"
           disabled={running}
           onClick={() => void handleExport('all')}
         >
+          <Play size={16} />
           {running ? t('export.exporting') : t('export.startBatchExport')}
         </button>
         <button
           type="button"
+          className="tool-btn"
           disabled={running || failedCount === 0}
           onClick={() => void handleExport('failed')}
         >
+          <RotateCcw size={16} />
           {t('export.retryFailed')}
         </button>
       </div>
       {running ? (
         <div className="button-row">
-          <button type="button" disabled={paused} onClick={handlePause}>
+          <button type="button" className="tool-btn" disabled={paused} onClick={handlePause}>
+            <Pause size={16} />
             {t('export.pause')}
           </button>
-          <button type="button" disabled={!paused} onClick={handleResume}>
+          <button type="button" className="tool-btn" disabled={!paused} onClick={handleResume}>
+            <PlayCircle size={16} />
             {t('export.resume')}
           </button>
-          <button type="button" onClick={handleCancel}>
+          <button type="button" className="tool-btn" onClick={handleCancel}>
+            <Square size={16} />
             {t('export.cancel')}
           </button>
         </div>
