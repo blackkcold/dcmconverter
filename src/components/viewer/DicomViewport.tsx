@@ -152,18 +152,20 @@ export function DicomViewport() {
 
     if (!activeFile) {
       controllerRef.current = undefined;
-      queueMicrotask(() =>
-        setStatus(createLocalizedText('viewer.waitingImport'))
-      );
+      queueMicrotask(() => {
+        setCurrentStep('viewer.waitingImport');
+        setStatus(createLocalizedText('viewer.waitingImport'));
+      });
       return;
     }
 
     let disposed = false;
     let cleanup: (() => void) | undefined;
     controllerRef.current = undefined;
-    queueMicrotask(() =>
-      setStatus(createLocalizedText('viewer.initializing'))
-    );
+    queueMicrotask(() => {
+      setCurrentStep('viewer.initializing');
+      setStatus(createLocalizedText('viewer.initializing'));
+    });
 
     renderDicomFileToElement(activeFile.file, host, locale, (step) => {
       queueMicrotask(() => {
@@ -181,6 +183,7 @@ export function DicomViewport() {
       if (result.ok) {
         controllerRef.current = result.value;
         cleanup = result.value.dispose;
+        setCurrentStep('viewer.loadedFile');
         setStatus(createLocalizedText('viewer.loadedFile', { name: activeFile.name }));
         const currentWindowLevel = normalizedRef.current;
         result.value.setWindowLevel(
@@ -194,6 +197,7 @@ export function DicomViewport() {
       const errorMessage = result.error.message;
       const isNetworkError = /network|offline|fetch|load.*engine|cornerstone.*init/i.test(errorMessage);
       const isTimeout = /timed out/i.test(errorMessage);
+      setCurrentStep('viewer.waitingImport');
       setStatus(
         isNetworkError
           ? createLocalizedText('error.offlineEngineRequired')

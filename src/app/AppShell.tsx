@@ -13,6 +13,7 @@ import { JobProgressPanel } from '@/components/export/JobProgressPanel';
 import { FileImportPanel } from '@/components/file-import/FileImportPanel';
 import { MetadataPanel } from '@/components/metadata/MetadataPanel';
 import { LocaleSwitcher } from '@/components/locale/LocaleSwitcher';
+import { ThemeSwitcher } from '@/components/locale/ThemeSwitcher';
 import { DicomStudyTree } from '@/components/study-tree/DicomStudyTree';
 import { DicomViewport } from '@/components/viewer/DicomViewport';
 import { ViewerToolbar } from '@/components/viewer/ViewerToolbar';
@@ -70,6 +71,7 @@ export function AppShell() {
         </div>
         <div className="header-actions">
           <LocaleSwitcher />
+          <ThemeSwitcher />
           <div className="header-stats" aria-label={t('app.importStatus')}>
             <span>{t('app.files', { count: files.length })}</span>
             <span>{t('app.studies', { count: studies.length })}</span>
