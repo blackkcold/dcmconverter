@@ -1,5 +1,6 @@
 import type { ChangeEvent, DragEvent, InputHTMLAttributes } from 'react';
 import { useCallback, useRef, useState } from 'react';
+import { FileUp, FolderOpen } from 'lucide-react';
 
 import type { DicomMetadata, SkippedFile } from '@/dicom/dicomTypes';
 import { ingestFiles } from '@/dicom/fileIngest';
@@ -245,10 +246,12 @@ export function FileImportPanel() {
     >
       <h2>{t('import.heading')}</h2>
       <div className="button-row">
-        <button type="button" onClick={() => fileInputRef.current?.click()}>
+        <button type="button" className="tool-btn" onClick={() => fileInputRef.current?.click()}>
+          <FileUp size={16} />
           {t('import.selectFile')}
         </button>
-        <button type="button" onClick={() => directoryInputRef.current?.click()}>
+        <button type="button" className="tool-btn" onClick={() => directoryInputRef.current?.click()}>
+          <FolderOpen size={16} />
           {t('import.selectDirectory')}
         </button>
       </div>

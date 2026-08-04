@@ -1,4 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  ListTree,
+  PanelLeft,
+  Scan,
+  X,
+  ArrowUpFromLine
+} from 'lucide-react';
 
 import { ExportPanel } from '@/components/export/ExportPanel';
 import { JobProgressPanel } from '@/components/export/JobProgressPanel';
@@ -53,7 +61,7 @@ export function AppShell() {
             onClick={handleToggleLeftPanel}
             aria-label={tabletDrawerOpen ? t('tabs.closePanel') : t('tabs.openPanel')}
           >
-            {tabletDrawerOpen ? '\u2715' : '\u2630'}
+            {tabletDrawerOpen ? <X size={20} /> : <PanelLeft size={20} />}
           </button>
           <div>
             <h1>{t('app.title')}</h1>
@@ -98,11 +106,19 @@ export function AppShell() {
           <JobProgressPanel />
         </aside>
 
-        <div
-          className={`panel-overlay${tabletDrawerOpen ? ' is-open' : ''}`}
-          onClick={() => setLeftPanelOpen(false)}
-          aria-hidden="true"
-        />
+        <AnimatePresence>
+          {tabletDrawerOpen ? (
+            <motion.div
+              className="panel-overlay is-open"
+              onClick={() => setLeftPanelOpen(false)}
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
+            />
+          ) : null}
+        </AnimatePresence>
       </section>
 
       <footer className="status-bar">
@@ -116,7 +132,7 @@ export function AppShell() {
           aria-pressed={activeMobileTab === 'tree'}
           onClick={() => handleTabClick('tree')}
         >
-          <span className="bottom-tab-icon">{'\u2630'}</span>
+          <span className="bottom-tab-icon"><ListTree size={22} /></span>
           <span>{t('tabs.tree')}</span>
           {files.length > 0 ? (
             <span className="bottom-tab-badge">{files.length}</span>
@@ -128,7 +144,7 @@ export function AppShell() {
           aria-pressed={activeMobileTab === 'viewer'}
           onClick={() => handleTabClick('viewer')}
         >
-          <span className="bottom-tab-icon">{'\u25C9'}</span>
+          <span className="bottom-tab-icon"><Scan size={22} /></span>
           <span>{t('tabs.viewer')}</span>
         </button>
         <button
@@ -137,7 +153,7 @@ export function AppShell() {
           aria-pressed={activeMobileTab === 'right'}
           onClick={() => handleTabClick('right')}
         >
-          <span className="bottom-tab-icon">{'\u21E7'}</span>
+          <span className="bottom-tab-icon"><ArrowUpFromLine size={22} /></span>
           <span>{t('tabs.export')}</span>
         </button>
       </nav>

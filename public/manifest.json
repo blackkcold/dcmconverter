@@ -4,8 +4,8 @@
   "description": "Local-first browser tool for DICOM viewing and JPEG export",
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#1f2937",
-  "background_color": "#f5f7fb",
+  "theme_color": "#070a10",
+  "background_color": "#070a10",
   "icons": [
     {
       "src": "./icon.svg",

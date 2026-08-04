@@ -1,4 +1,5 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 
 import {
   type ActiveViewportController,
@@ -221,7 +222,19 @@ export function DicomViewport() {
           {!activeFile ? <p className="viewport-placeholder">{t('viewer.noSelection')}</p> : null}
         </div>
         <div className="viewport-overlay" aria-live="polite">
-          <span>{formatLocalizedText(locale, status)}</span>
+          <span>
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={String(status)}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: [0.32, 0.72, 0, 1] }}
+              >
+                {formatLocalizedText(locale, status)}
+              </motion.span>
+            </AnimatePresence>
+          </span>
           <div className="viewport-progress-track">
             <div
               className="viewport-progress-fill"
