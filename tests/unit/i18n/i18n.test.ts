@@ -44,7 +44,13 @@ describe('i18n', () => {
 
     syncDocumentLocale('en');
     expect(document.documentElement.lang).toBe('en');
-    expect(document.title).toBe('Local DICOM JPEG Tool');
+    expect(document.title).toBe('DICOM to JPG (local batch conversion) | Local DICOM JPEG Tool');
+    expect(translate('en', 'app.subtitle')).toContain('Patient fields hidden by default');
+
+    syncDocumentLocale('zh-CN');
+    expect(document.documentElement.lang).toBe('zh-CN');
+    expect(document.title).toBe('DICOM 转 JPG（本地批量转换） | Local DICOM JPEG Tool');
+    expect(translate('zh-CN', 'app.subtitle')).toContain('默认隐藏患者字段');
   });
 
   it('builds localized app errors', () => {
