@@ -8,6 +8,7 @@ test('opens the local DICOM tool shell', async ({ page }) => {
   await expect(page.getByTestId('dicom-viewport')).toContainText('未选择 DICOM');
   await expect(page.getByRole('button', { name: '选择导出文件夹' })).toBeVisible();
   await expect(page.getByRole('button', { name: '开始批量导出' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '使用说明 / User guide' })).toHaveCount(0);
   await expect(page.getByLabel('包含个人信息')).not.toBeChecked();
   await expect(page.getByText('当前会把 PatientName / PatientID 烧录到 JPEG。')).toBeHidden();
 });
@@ -49,4 +50,18 @@ test('switches theme and updates the data-theme attribute', async ({ page }) => 
   await themeSelect.selectOption('system');
   const dataTheme = await page.locator('html').getAttribute('data-theme');
   expect(dataTheme === 'light' || dataTheme === 'dark').toBe(true);
+});
+
+test.describe('static discovery entry', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('shows the bilingual non-diagnostic entry and guide without JavaScript', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.getByRole('heading', { name: 'Local DICOM JPEG Tool' })).toBeVisible();
+    await expect(page.getByText('Enable JavaScript to open the application.', { exact: false })).toBeVisible();
+    await expect(page.getByText('Pixel-embedded identifying information is not automatically removed.', { exact: false })).toBeVisible();
+    await expect(page.getByRole('link', { name: '使用说明 / User guide' })).toHaveAttribute('href', 'https://github.com/blackkcold/dcmconverter#readme');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://blackkcold.github.io/dcmconverter/');
+  });
 });
