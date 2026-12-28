@@ -39,6 +39,16 @@ _All files are processed locally in the browser and never leave your device. Exp
 
 ## 🚀 快速开始 / Quick Start
 
+### 直接使用 / Open the browser app
+
+[打开 Local DICOM JPEG Tool / Open the browser app](https://blackkcold.github.io/dcmconverter/) — no installation required for the hosted version.
+
+选择本地 DICOM 文件或目录，查看 Study/Series，再按当前图像、序列或全部文件导出 JPEG。默认不烧录个人信息；请勿把此工具或导出结果用于诊断，也请在分享前人工检查像素中是否包含患者信息。
+
+Select the local DICOM files or folder, inspect the study/series, then export the selected image, series or imported files as non-diagnostic JPEG. See the [product guide](docs/README_PRODUCT.md) and [privacy boundaries](docs/SECURITY_PRIVACY.md). Pixel-embedded identifying information is not automatically scrubbed.
+
+### 开发运行 / Run from source
+
 ```bash
 # 1. 安装依赖 / Install dependencies
 npm install

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
-      content="Local DICOM JPEG Tool: local-only non-diagnostic DICOM viewer and JPEG exporter."
+      content="Browser-based local DICOM viewer and batch JPEG exporter for non-diagnostic use only. 本地 DICOM 浏览与批量 JPEG 导出，默认匿名。"
     />
     <meta name="theme-color" content="#f4f6f9" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -14,10 +14,19 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./manifest.json" />
     <link rel="apple-touch-icon" href="./icon-180.png" />
-    <title>Local DICOM JPEG Tool</title>
+    <link rel="canonical" href="https://blackkcold.github.io/dcmconverter/" />
+    <title>Local DICOM JPEG Tool | Browser viewer and non-diagnostic JPEG export</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>Local DICOM JPEG Tool</h1>
+        <p>本地 DICOM 查看、Study/Series 浏览与批量 JPEG 导出，仅用于非诊断场景。</p>
+        <p lang="en">View local DICOM files in your browser and export non-diagnostic JPEG images. User-selected files are processed locally; personal details are hidden by default. Pixel-embedded identifying information is not automatically removed.</p>
+        <p>应用需要 JavaScript 才能工作。Enable JavaScript to open the application.</p>
+        <p><a href="https://github.com/blackkcold/dcmconverter#readme">使用说明 / User guide</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
