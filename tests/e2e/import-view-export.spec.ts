@@ -4,6 +4,8 @@ test('opens the local DICOM tool shell', async ({ page }) => {
   await page.goto('/');
 
   await expect(page.getByRole('heading', { name: 'Local DICOM JPEG Tool' })).toBeVisible();
+  await expect(page).toHaveTitle('DICOM 转 JPG（本地批量转换） | Local DICOM JPEG Tool');
+  await expect(page.getByText('DICOM 转 JPG · 本地处理 · 默认隐藏患者字段 · 非诊断', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: '选择 DICOM 文件' })).toBeVisible();
   await expect(page.getByTestId('dicom-viewport')).toContainText('未选择 DICOM');
   await expect(page.getByRole('button', { name: '选择导出文件夹' })).toBeVisible();
@@ -27,6 +29,8 @@ test('keeps the active mobile panel after a shell rerender', async ({ page }) =>
   await expect(exportTab).toHaveClass(/bottom-tab-btn--active/);
 
   await page.getByLabel('语言').selectOption('en');
+  await expect(page).toHaveTitle('DICOM to JPG (local batch conversion) | Local DICOM JPEG Tool');
+  await expect(page.locator('.app-header p')).toContainText('Patient fields hidden by default');
 
   await expect(rightPanel).toBeVisible();
   await expect(exportTab).toHaveClass(/bottom-tab-btn--active/);
@@ -59,6 +63,8 @@ test.describe('static discovery entry', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { name: 'Local DICOM JPEG Tool' })).toBeVisible();
+    await expect(page).toHaveTitle('DICOM 转 JPG（本地批量转换） | Local DICOM JPEG Tool');
+    await expect(page.getByText('默认隐藏患者字段不等于图像已脱敏', { exact: false })).toBeVisible();
     await expect(page.getByText('Enable JavaScript to open the application.', { exact: false })).toBeVisible();
     await expect(page.getByText('Pixel-embedded identifying information is not automatically removed.', { exact: false })).toBeVisible();
     await expect(page.getByRole('link', { name: '使用说明 / User guide' })).toHaveAttribute('href', 'https://github.com/blackkcold/dcmconverter#readme');

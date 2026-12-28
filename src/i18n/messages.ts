@@ -4,9 +4,9 @@ export type TranslationParams = Readonly<Record<string, string | number | boolea
 
 const zh = {
   'app.title': 'Local DICOM JPEG Tool',
-  'app.subtitle': '本地处理 · 默认匿名 · 非诊断 JPEG',
+  'app.subtitle': 'DICOM 转 JPG · 本地处理 · 默认隐藏患者字段 · 非诊断',
   'app.footerDisclaimer': 'JPEG 为当前窗宽窗位渲染结果，不等价于原始 DICOM，不用于诊断。',
-  'app.htmlTitle': 'Local DICOM JPEG Tool',
+  'app.htmlTitle': 'DICOM 转 JPG（本地批量转换） | Local DICOM JPEG Tool',
   'app.htmlDescription': '本地优先的 DICOM 浏览与 JPEG 导出工具。',
   'app.importStatus': '导入状态',
   'app.files': '{{count}} 个文件',
@@ -258,10 +258,10 @@ export type TranslationKey = keyof typeof zh;
 
 const en = {
   'app.title': 'Local DICOM JPEG Tool',
-  'app.subtitle': 'Local processing · anonymous by default · non-diagnostic JPEG',
+  'app.subtitle': 'DICOM to JPG · Local · Patient fields hidden by default · Non-diagnostic',
   'app.footerDisclaimer':
     'JPEG reflects the current window/level render. It is not equivalent to the original DICOM and is not for diagnosis.',
-  'app.htmlTitle': 'Local DICOM JPEG Tool',
+  'app.htmlTitle': 'DICOM to JPG (local batch conversion) | Local DICOM JPEG Tool',
   'app.htmlDescription': 'A local-first browser tool for DICOM viewing and JPEG export.',
   'app.importStatus': 'Import status',
   'app.files': '{{count}} files',
