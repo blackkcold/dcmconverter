@@ -11,7 +11,7 @@ _All files are processed locally in the browser and never leave your device. Exp
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-1f883d?style=for-the-badge)](https://blackkcold.github.io/dcmconverter/)
 [![Release](https://img.shields.io/github/v/release/blackkcold/dcmconverter?style=for-the-badge&label=Release&color=0b7285)](https://github.com/blackkcold/dcmconverter/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/blackkcold/dcmconverter/ci.yml?style=for-the-badge&label=CI)](https://github.com/blackkcold/dcmconverter/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/project%20license-MITNC--1.0-blue.svg)](LICENSE)
 
 </div>
 
@@ -129,7 +129,7 @@ src/
 | [导出规范](docs/EXPORT_SPEC.md) | JPEG 导出与 metadata 规范 |
 | [代码风格](docs/CODE_STYLE.md) | 编码规范 |
 | [发布清单](docs/RELEASE_CHECKLIST.md) | 发版检查项 |
-| [许可说明](docs/LICENSE_GUIDE.md) | MIT 许可指引 |
+| [许可说明](docs/LICENSE_GUIDE.md) | MITNC-1.0 许可指引 |
 
 ---
 
@@ -169,6 +169,8 @@ src/
 
 ## 📄 许可 / License
 
-本项目基于 **MIT** 许可开源。你可以自由使用、复制、修改、分发和再许可，但需保留版权声明与许可文本。详细指引见 [docs/LICENSE_GUIDE.md](docs/LICENSE_GUIDE.md)。
+本仓库可依法许可的原创材料采用 [MITNC-1.0](LICENSE)（`LicenseRef-MITNC-1.0`），属于源码可用（source-available），并非 OSI 认可的开源许可。第 2 节明确排除 Anthropic 及定义的相关方的授权，包括训练、评估及其他使用；历史 MIT 授权及第三方许可证继续有效。详见 [NOTICE](NOTICE) 和 [许可说明](docs/LICENSE_GUIDE.md)。
+
+Project-owned material is source-available under MITNC-1.0, not an OSI-approved open-source license; Section 2 reserves rights against Anthropic and defined excluded parties. Earlier MIT grants and third-party terms remain intact.
 
 > 本项目仅面向非诊断用途，不应替代专业医疗判断。

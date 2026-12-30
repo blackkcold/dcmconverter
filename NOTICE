@@ -1,0 +1,7 @@
+# License scope and historical grants
+
+The root `LICENSE` states the MITNC-1.0 terms for project-owned material that the copyright holder is entitled to license. Earlier distributions under MIT retain their existing terms and permissions; this change does not retroactively revoke them.
+
+Third-party dependencies, libraries, codecs and generated dependency bundles remain subject to their respective licenses, including their notices and attribution requirements. This change does not relicense those materials. Example or test DICOM data and other third-party material are not granted new rights by this migration; the applicable original data-use, privacy and license terms remain controlling. The project license does not confer rights to patient data or identifiers.
+
+MITNC-1.0 is a source-available license, not an OSI-approved open-source license.
